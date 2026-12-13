@@ -323,6 +323,15 @@
       transform: translateY(-2px);
     }
 
+    .edu-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.95rem;
+    }
+
     .edu-badge {
       display: inline-block;
       background: var(--accent);
@@ -331,7 +340,17 @@
       font-size: 0.82rem;
       padding: 0.28rem 0.82rem;
       border-radius: 6px;
-      margin-bottom: 0.95rem;
+    }
+
+    .edu-grade-highlight {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.28rem 0.88rem;
+      border-radius: 6px;
     }
 
     .edu-degree {
@@ -457,7 +476,7 @@
       color: var(--text-muted);
     }
 
-    /* Projects Section — Clickable Cards & Hardware Photo Gallery */
+    /* Projects Section */
     .projects-grid {
       display: flex;
       flex-direction: column;
@@ -851,7 +870,7 @@
     </div>
   </section>
 
-  <!-- Education Section (With Exact Percentage & Percentile Marks Included) -->
+  <!-- Education Section (With Exact Percentage Marks Prominently Shown) -->
   <section id="education">
     <div class="container">
       <h2 class="section-title">Education</h2>
@@ -862,7 +881,10 @@
       <div class="edu-stack">
         <!-- B.Tech -->
         <div class="edu-card">
-          <span class="edu-badge">2025 – 2029</span>
+          <div class="edu-top-row">
+            <span class="edu-badge">2025 – 2029</span>
+            <span class="edu-grade-highlight">Ongoing &bull; B.Tech CSE (Core)</span>
+          </div>
           <h3 class="edu-degree">B.Tech — Computer Science and Engineering</h3>
           <div class="edu-spec">Core Specialization (School of Computer Science and Engineering)</div>
           <div class="edu-inst">Vellore Institute of Technology, Chennai</div>
@@ -874,9 +896,12 @@
 
         <!-- 12th Grade -->
         <div class="edu-card">
-          <span class="edu-badge">Mar 2024 – Apr 2025</span>
-          <h3 class="edu-degree">Higher Secondary Education — Grade 12 (CBSE)</h3>
-          <div class="edu-spec">Percentage: 91.8% &bull; Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
+          <div class="edu-top-row">
+            <span class="edu-badge">Mar 2024 – Apr 2025</span>
+            <span class="edu-grade-highlight">Marks: 91.8%</span>
+          </div>
+          <h3 class="edu-degree">Higher Secondary Education — Grade 12 (CBSE) &mdash; 91.8%</h3>
+          <div class="edu-spec">Percentage Scored: 91.8% &bull; Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
           <div class="edu-inst">Laurel Secondary School (CBSE)</div>
           <div class="edu-meta">
             <span class="meta-pill-score">Percentage: 91.8%</span>
@@ -886,9 +911,12 @@
 
         <!-- 11th Grade -->
         <div class="edu-card">
-          <span class="edu-badge">Apr 2023 – Mar 2024</span>
-          <h3 class="edu-degree">Higher Secondary Education — Grade 11 (CBSE)</h3>
-          <div class="edu-spec">Percentage: 98% &bull; Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
+          <div class="edu-top-row">
+            <span class="edu-badge">Apr 2023 – Mar 2024</span>
+            <span class="edu-grade-highlight">Marks: 98%</span>
+          </div>
+          <h3 class="edu-degree">Higher Secondary Education — Grade 11 (CBSE) &mdash; 98%</h3>
+          <div class="edu-spec">Percentage Scored: 98% &bull; Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
           <div class="edu-inst">Laurel Secondary School (CBSE)</div>
           <div class="edu-meta">
             <span class="meta-pill-score">Percentage: 98%</span>
@@ -898,9 +926,12 @@
 
         <!-- 10th Grade -->
         <div class="edu-card">
-          <span class="edu-badge">Apr 2022 – Apr 2023</span>
-          <h3 class="edu-degree">Secondary School Education — Grade 10 (CBSE)</h3>
-          <div class="edu-spec">Percentage: 90.2% &bull; Secondary School Certificate</div>
+          <div class="edu-top-row">
+            <span class="edu-badge">Apr 2022 – Apr 2023</span>
+            <span class="edu-grade-highlight">Marks: 90.2%</span>
+          </div>
+          <h3 class="edu-degree">Secondary School Education — Grade 10 (CBSE) &mdash; 90.2%</h3>
+          <div class="edu-spec">Percentage Scored: 90.2% &bull; Secondary School Certificate</div>
           <div class="edu-inst">Brilliant CBSE School</div>
           <div class="edu-meta">
             <span class="meta-pill-score">Percentage: 90.2%</span>
@@ -910,12 +941,15 @@
 
         <!-- JEE Mains -->
         <div class="edu-card">
-          <span class="edu-badge">Mar 2023 – Mar 2025</span>
-          <h3 class="edu-degree">JEE Mains — Joint Entrance Examination</h3>
-          <div class="edu-spec">Percentile: 90.62% &bull; Engineering Entrance Examination (Mathematics, Physics &amp; Chemistry)</div>
+          <div class="edu-top-row">
+            <span class="edu-badge">Mar 2023 – Mar 2025</span>
+            <span class="edu-grade-highlight">Score: 90.62 Percentile</span>
+          </div>
+          <h3 class="edu-degree">JEE Mains — Joint Entrance Examination &mdash; 90.62 Percentile</h3>
+          <div class="edu-spec">Percentile Scored: 90.62% &bull; Engineering Entrance Examination (Mathematics, Physics &amp; Chemistry)</div>
           <div class="edu-inst">Laurel Secondary School (CBSE)</div>
           <div class="edu-meta">
-            <span class="meta-pill-score">Percentile: 90.62</span>
+            <span class="meta-pill-score">Percentile: 90.62%</span>
             <span class="meta-pill">2023 – 2025</span>
           </div>
         </div>
@@ -947,17 +981,45 @@
     </div>
   </section>
 
-  <!-- Projects Section (Including MDP Hardware Photo Gallery + Direct GitHub Links) -->
+  <!-- Projects Section (1st: HoneyChain + MDP Hardware Photo Gallery + Systems & DB Projects) -->
   <section id="projects">
     <div class="container">
       <h2 class="section-title">Projects</h2>
       <p class="section-subtitle">
-        Hardware prototypes, systems engineering builds, and full-stack database applications.
+        Blockchain/Web3 applications, hardware prototypes, systems engineering builds, and full-stack database systems.
       </p>
 
       <div class="projects-grid">
 
-        <!-- Project 1: VisionGuard Obstacle Detection & SOS Aid -->
+        <!-- Project 1: HoneyChain (Placed 1st as Requested) -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">HoneyChain — Decentralized Supply Chain &amp; Traceability Platform</h3>
+            <span class="project-tag">Blockchain &amp; Full-Stack Web</span>
+          </div>
+          <p class="project-desc">
+            End-to-end provenance and authenticity verification system built on decentralized ledger principles to track batches from origin to consumer with tamper-evident records and transparent verification.
+          </p>
+          <ul class="project-highlights">
+            <li>Immutable batch registration and lifecycle tracking from producer harvest to retail distribution</li>
+            <li>Smart contract verification logic ensuring tamper-proof quality and origin records</li>
+            <li>Interactive web dashboard built with React, HTML5, CSS3, and REST APIs for instant batch lookup</li>
+            <li>End-to-end traceability workflow improving transparency and preventing counterfeit labeling</li>
+          </ul>
+          <div class="tech-label">Technologies:</div>
+          <div class="tech-row">
+            <span class="tech-pill">Blockchain / Smart Contracts</span>
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">REST API</span>
+            <span class="tech-pill">HTML5 &amp; CSS3</span>
+          </div>
+          <a href="https://github.com/mdnoufal2008-gif" target="_blank" rel="noopener" class="project-cta">
+            GitHub Repository &rarr;
+          </a>
+        </div>
+
+        <!-- Project 2: VisionGuard Obstacle Detection & SOS Aid (With MDP Project Folder Gallery) -->
         <div class="project-card">
           <div class="project-gallery">
             <div class="gallery-slot">
@@ -1006,7 +1068,7 @@
           </a>
         </div>
 
-        <!-- Project 2: linux-container-runtime (nbox) -->
+        <!-- Project 3: linux-container-runtime (nbox) -->
         <div class="project-card">
           <div class="project-header">
             <h3 class="project-title">Lightweight Linux Container Runtime (nbox)</h3>
@@ -1033,7 +1095,7 @@
           </a>
         </div>
 
-        <!-- Project 3: posix-shell-procmon (nsh) -->
+        <!-- Project 4: posix-shell-procmon (nsh) -->
         <div class="project-card">
           <div class="project-header">
             <h3 class="project-title">POSIX User-Space Shell &amp; Process Monitor (nsh)</h3>
@@ -1060,7 +1122,7 @@
           </a>
         </div>
 
-        <!-- Project 4: Smart Customer Support Management System -->
+        <!-- Project 5: Smart Customer Support Management System -->
         <div class="project-card">
           <div class="project-header">
             <h3 class="project-title">Smart Customer Support Management System (Oracle + Neo4j)</h3>
