@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S. Mohamed Noufal — Systems, Embedded &amp; Database Engineer</title>
+  <title>S. Mohamed Noufal — Portfolio</title>
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -84,7 +84,7 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.65rem;
+      gap: 1.6rem;
       flex-wrap: wrap;
     }
 
@@ -222,7 +222,7 @@
       background: rgba(56, 189, 248, 0.05);
     }
 
-    /* Portrait Frame matching standalone right-aligned card */
+    /* Standalone Portrait Frame (Right Column) */
     .hero-photo-wrap {
       display: flex;
       justify-content: center;
@@ -236,7 +236,6 @@
       box-shadow: 0 0 38px var(--accent-glow);
       overflow: hidden;
       background: var(--bg-card);
-      position: relative;
     }
 
     .hero-photo-card img {
@@ -247,21 +246,7 @@
       display: block;
     }
 
-    .photo-fallback {
-      width: 100%;
-      height: 100%;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-family: var(--mono);
-      font-size: 0.85rem;
-    }
-
-    /* About Section */
+    /* About & Interests Section */
     .about-grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
@@ -295,7 +280,7 @@
     }
 
     .info-card-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 0.45rem;
@@ -320,78 +305,67 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.35rem;
     }
 
-    .edu-card {
+    .edu-card {{
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-left: 4px solid var(--accent);
       border-radius: 12px;
-      padding: 1.75rem 2rem;
-    }
+      padding: 1.65rem 2rem;
+    }}
 
-    .edu-badge {
+    .edu-badge {{
       display: inline-block;
       background: var(--accent);
       color: #06101e;
       font-weight: 700;
       font-size: 0.8rem;
-      padding: 0.28rem 0.75rem;
+      padding: 0.26rem 0.75rem;
       border-radius: 6px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
       font-family: var(--mono);
-    }
+    }}
 
-    .edu-degree {
-      font-size: 1.3rem;
+    .edu-degree {{
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 0.25rem;
-    }
+    }}
 
-    .edu-spec {
-      font-size: 0.98rem;
+    .edu-spec {{
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--accent);
-      margin-bottom: 0.4rem;
-    }
+      margin-bottom: 0.35rem;
+    }}
 
-    .edu-inst {
-      font-size: 0.95rem;
+    .edu-inst {{
+      font-size: 0.94rem;
       color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
+      margin-bottom: 0.9rem;
+    }}
 
-    .edu-meta {
+    .edu-meta {{
       display: flex;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
-    }
+    }}
 
-    .meta-pill {
+    .meta-pill {{
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--text-secondary);
       background: rgba(15, 23, 42, 0.75);
       border: 1px solid var(--border-subtle);
-      padding: 0.3rem 0.75rem;
+      padding: 0.28rem 0.75rem;
       border-radius: 6px;
-    }
+    }}
 
-    .meta-pill-highlight {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-weight: 700;
-      background: var(--badge-bg);
-      border: 1px solid var(--border-accent);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-    }
-
-    /* Experience & Campus Roles Timeline */
-    .timeline {
+    /* Achievements & Campus Activities Timeline */
+    .timeline {{
       max-width: 840px;
       margin: 0 auto;
       position: relative;
@@ -399,18 +373,18 @@
       border-left: 2px solid var(--accent);
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
-    }
+      gap: 1.65rem;
+    }}
 
-    .timeline-item {
+    .timeline-item {{
       position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 1.65rem 1.85rem;
-    }
+    }}
 
-    .timeline-item::before {
+    .timeline-item::before {{
       content: "";
       position: absolute;
       left: -2.52rem;
@@ -420,9 +394,9 @@
       border-radius: 50%;
       background: var(--bg-primary);
       border: 3px solid var(--accent);
-    }
+    }}
 
-    .timeline-date {
+    .timeline-date {{
       font-family: var(--mono);
       font-size: 0.85rem;
       font-weight: 600;
@@ -431,9 +405,9 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-    }
+    }}
 
-    .status-tag {
+    .status-tag {{
       font-size: 0.7rem;
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
@@ -441,35 +415,35 @@
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }
+    }}
 
-    .timeline-role {
+    .timeline-role {{
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 0.2rem;
-    }
+    }}
 
-    .timeline-org {
+    .timeline-org {{
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 0.65rem;
-    }
+      margin-bottom: 0.6rem;
+    }}
 
-    .timeline-desc {
+    .timeline-desc {{
       font-size: 0.93rem;
       color: var(--text-muted);
-    }
+    }}
 
     /* Projects Section — Clickable Cards directly linking to GitHub repos */
-    .projects-grid {
+    .projects-grid {{
       display: flex;
       flex-direction: column;
-      gap: 2.25rem;
-    }
+      gap: 2rem;
+    }}
 
-    .project-card-link {
+    .project-card-link {{
       display: block;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -477,36 +451,36 @@
       padding: 2rem;
       transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
       cursor: pointer;
-    }
+    }}
 
-    .project-card-link:hover {
+    .project-card-link:hover {{
       border-color: var(--accent);
       background: var(--bg-card-hover);
       transform: translateY(-3px);
       box-shadow: 0 12px 28px rgba(2, 6, 23, 0.55);
-    }
+    }}
 
-    .project-header {
+    .project-header {{
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
       flex-wrap: wrap;
       margin-bottom: 0.85rem;
-    }
+    }}
 
-    .project-title {
-      font-size: 1.38rem;
+    .project-title {{
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--text-primary);
       transition: color 0.2s ease;
-    }
+    }}
 
-    .project-card-link:hover .project-title {
+    .project-card-link:hover .project-title {{
       color: var(--accent);
-    }
+    }}
 
-    .project-tag {
+    .project-tag {{
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--accent);
@@ -514,99 +488,45 @@
       border: 1px solid var(--badge-border);
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
-    }
+    }}
 
-    .project-desc {
+    .project-desc {{
       color: var(--text-secondary);
       font-size: 0.97rem;
       margin-bottom: 1.2rem;
-    }
+    }}
 
-    .project-highlights {
+    .project-highlights {{
       list-style: none;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.35rem;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 0.65rem 1.25rem;
-    }
+    }}
 
-    .project-highlights li {
+    .project-highlights li {{
       font-size: 0.9rem;
       color: var(--text-muted);
       padding-left: 1.15rem;
       position: relative;
-    }
+    }}
 
-    .project-highlights li::before {
+    .project-highlights li::before {{
       content: "▹";
       position: absolute;
       left: 0;
       color: var(--accent);
       font-weight: 700;
-    }
+    }}
 
-    /* Visual Gallery for Hardware & Database Architecture Projects */
-    .project-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin: 1.35rem 0 1.5rem 0;
-    }
-
-    .gallery-item {
-      background: #0d1526;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-caption {
-      padding: 0.55rem 0.75rem;
-      font-size: 0.78rem;
-      font-family: var(--mono);
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-    }
-
-    /* Terminal Preview Block for C Systems Projects */
-    .terminal-preview {
-      background: #070d19;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      margin: 1.1rem 0 1.4rem 0;
-      overflow-x: auto;
-    }
-
-    .terminal-preview .prompt {
-      color: var(--accent);
-    }
-
-    .terminal-preview .dim {
-      color: #64748b;
-    }
-
-    .tech-row {
+    .tech-row {{
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.35rem;
-    }
+      margin-bottom: 1.3rem;
+    }}
 
-    .tech-pill {
+    .tech-pill {{
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--accent);
@@ -614,49 +534,49 @@
       border: 1px solid #26354d;
       padding: 0.28rem 0.7rem;
       border-radius: 6px;
-    }
+    }}
 
-    .project-cta {
+    .project-cta {{
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--accent);
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-    }
+    }}
 
-    .project-card-link:hover .project-cta {
+    .project-card-link:hover .project-cta {{
       text-decoration: underline;
-    }
+    }}
 
     /* Skills Section */
-    .skills-grid {
+    .skills-grid {{
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
-    }
+    }}
 
-    .skill-box {
+    .skill-box {{
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 1.65rem;
-    }
+    }}
 
-    .skill-box h3 {
+    .skill-box h3 {{
       font-size: 1.1rem;
       font-weight: 700;
       margin-bottom: 1.1rem;
       color: var(--text-primary);
-    }
+    }}
 
-    .skill-badges {
+    .skill-badges {{
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
-    }
+    }}
 
-    .skill-badge {
+    .skill-badge {{
       font-size: 0.85rem;
       font-weight: 500;
       color: var(--accent);
@@ -665,15 +585,15 @@
       padding: 0.42rem 0.85rem;
       border-radius: 8px;
       transition: border-color 0.2s ease, background 0.2s ease;
-    }
+    }}
 
-    .skill-badge:hover {
+    .skill-badge:hover {{
       border-color: var(--accent);
       background: var(--badge-bg);
-    }
+    }}
 
     /* Contact & Footer */
-    .contact-card {
+    .contact-card {{
       max-width: 720px;
       margin: 0 auto;
       background: var(--bg-card);
@@ -681,54 +601,50 @@
       border-radius: 14px;
       padding: 2.5rem 2rem;
       text-align: center;
-    }
+    }}
 
-    .contact-card p {
+    .contact-card p {{
       color: var(--text-secondary);
       margin-bottom: 1.75rem;
-    }
+    }}
 
-    .contact-links {
+    .contact-links {{
       display: flex;
       justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
-    }
+    }}
 
-    footer {
+    footer {{
       text-align: center;
       padding: 2rem 1.5rem;
       color: var(--text-muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border-subtle);
-    }
+    }}
 
     /* Responsive */
-    @media (max-width: 860px) {
+    @media (max-width: 860px) {{
       .hero-grid,
       .about-grid,
-      .skills-grid {
+      .skills-grid {{
         grid-template-columns: 1fr;
-      }
+      }}
 
-      .hero-photo-wrap {
+      .hero-photo-wrap {{
         order: -1;
-      }
+      }}
+    }}
 
-      .project-gallery {
+    @media (max-width: 560px) {{
+      .about-cards {{
         grid-template-columns: 1fr;
-      }
-    }
+      }}
 
-    @media (max-width: 560px) {
-      .about-cards {
-        grid-template-columns: 1fr;
-      }
-
-      nav ul {
+      nav ul {{
         gap: 1rem;
-      }
-    }
+      }}
+    }}
   </style>
 </head>
 <body>
@@ -736,13 +652,13 @@
   <!-- Top Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand">S. Mohamed Noufal <span>~/sys</span></a>
+      <a href="#home" class="brand">S. Mohamed Noufal <span>~/dev</span></a>
       <nav>
         <ul>
           <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#about">Interests</a></li>
           <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#achievements">Achievements</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -757,9 +673,9 @@
       <div>
         <span class="hero-greeting">Hello, I'm</span>
         <h1 class="hero-name">S. Mohamed Noufal</h1>
-        <p class="hero-role">Computer Science &amp; Systems Engineering Student &bull; Branch Topper (Rank 2, 1st Year)</p>
+        <p class="hero-role">Computer Science Engineering Undergraduate</p>
         <p class="hero-bio">
-          B.Tech Computer Science and Engineering (Core) undergraduate at VIT Chennai, focused on Linux kernel internals, POSIX systems programming, embedded architectures, and dual-engine relational &amp; graph database engineering.
+          B.Tech Computer Science and Engineering (Core) student at VIT Chennai with strong foundations in Data Structures &amp; Algorithms (DSA), Software Development, Software Engineering, and Artificial Intelligence &amp; Machine Learning.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View My Projects</a>
@@ -770,76 +686,68 @@
       <!-- Standalone Portrait Card (Right Column) -->
       <div class="hero-photo-wrap">
         <div class="hero-photo-card">
-          <img
-            src="assets/profile.jpg"
-            alt="S. Mohamed Noufal"
-            onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='flex';"
-          />
-          <div id="photo-placeholder" class="photo-fallback">
-            <strong>assets/profile.jpg</strong>
-            <span style="margin-top:0.5rem;">Upload your portrait as assets/profile.jpg</span>
-          </div>
+          <img src="profile.jpg" alt="S. Mohamed Noufal" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
+  <!-- About & Core Interests Section -->
   <section id="about">
     <div class="container">
-      <h2 class="section-title">About Me</h2>
+      <h2 class="section-title">About &amp; Areas of Interest</h2>
       <p class="section-subtitle">
-        Engineering low-level systems software, hardware prototypes, and graph-backed data architectures from first principles.
+        Focused on algorithmic problem solving, scalable software engineering, and intelligent data-driven systems.
       </p>
 
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I am a Computer Science and Engineering (Core) student at Vellore Institute of Technology, Chennai (2025–2029), having ranked <strong>2nd across the CSE Core branch</strong> in my first academic year. My engineering work centers on how software interacts directly with the operating system kernel, hardware peripherals, and structured storage engines.
+            I am a B.Tech Computer Science and Engineering (Core) undergraduate at Vellore Institute of Technology, Chennai (2025–2029). My primary interests lie in <strong>Software Development</strong>, <strong>Software Engineering</strong>, and <strong>Artificial Intelligence &amp; Machine Learning (AI/ML)</strong>.
           </p>
           <p>
-            From writing a Linux container runtime in C11 using <code style="color:var(--accent);font-family:var(--mono);">clone()</code> namespaces and <code style="color:var(--accent);font-family:var(--mono);">cgroups v2</code> to building a POSIX shell with live <code style="color:var(--accent);font-family:var(--mono);">/proc</code> telemetry, microcontroller assistive hardware, and an Oracle PL/SQL + Neo4j graph system, I focus on clean, deterministic implementations.
+            I have a strong command of <strong>Data Structures and Algorithms (DSA)</strong> and enjoy breaking down complex computational problems into clean, efficient, and maintainable software solutions.
           </p>
           <p>
-            Alongside coursework and systems development, I am an active member of the Mathematics Club at VIT Chennai (joined Fall 2026–2027), sharpening discrete structures, graph theory, and algorithmic problem-solving.
+            Alongside my technical coursework, I am an active member of the Mathematics Club at VIT Chennai (joined Fall 2026–2027), strengthening my analytical and quantitative foundation for algorithmic thinking and machine learning.
           </p>
         </div>
 
         <div class="about-cards">
           <div class="info-card">
-            <div class="info-card-label">// ACADEMIC RANK</div>
-            <div class="info-card-title">Branch Topper — Rank 2</div>
-            <div class="info-card-sub">1st Year &bull; B.Tech CSE (Core)</div>
+            <div class="info-card-label">// CORE STRENGTH</div>
+            <div class="info-card-title">DSA &amp; Problem Solving</div>
+            <div class="info-card-sub">Algorithms &bull; Data Structures &bull; Logic</div>
           </div>
 
           <div class="info-card">
-            <div class="info-card-label">// CORE FOCUS</div>
-            <div class="info-card-title">Linux &amp; OS Internals</div>
-            <div class="info-card-sub">Namespaces &bull; POSIX &bull; /proc</div>
+            <div class="info-card-label">// INTEREST 01</div>
+            <div class="info-card-title">Software Development</div>
+            <div class="info-card-sub">Full-Stack &bull; Systems &amp; Backend</div>
           </div>
 
           <div class="info-card">
-            <div class="info-card-label">// SYSTEMS &amp; DATA</div>
-            <div class="info-card-title">Embedded &amp; Graph DB</div>
-            <div class="info-card-sub">ATmega328P &bull; Oracle &bull; Neo4j</div>
+            <div class="info-card-label">// INTEREST 02</div>
+            <div class="info-card-title">Software Engineering</div>
+            <div class="info-card-sub">Architecture &bull; Databases &amp; Design</div>
           </div>
 
           <div class="info-card">
-            <div class="info-card-label">// CAMPUS CLUB</div>
-            <div class="info-card-title">Mathematics Club</div>
-            <div class="info-card-sub">Member &bull; Fall 2026–2027</div>
+            <div class="info-card-label">// INTEREST 03</div>
+            <div class="info-card-title">AI &amp; Machine Learning</div>
+            <div class="info-card-sub">Predictive Models &amp; Intelligent Systems</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Education Section -->
+  <!-- Education Section (B.Tech + Grade 12, Grade 11, Grade 10) -->
   <section id="education">
     <div class="container">
       <h2 class="section-title">Education</h2>
       <p class="section-subtitle">
-        Academic foundation in core computer science, operating systems, discrete mathematics, and database engineering.
+        Academic progression across secondary schooling, higher secondary education, and undergraduate computer science engineering.
       </p>
 
       <div class="edu-stack">
@@ -849,25 +757,61 @@
           <div class="edu-spec">Core Specialization (School of Computer Science and Engineering)</div>
           <div class="edu-inst">Vellore Institute of Technology, Chennai</div>
           <div class="edu-meta">
-            <span class="meta-pill-highlight">Branch Topper — Rank 2 (1st Year)</span>
             <span class="meta-pill">Reg. No: 25BCE5810</span>
             <span class="meta-pill">Status: Pursuing</span>
-            <span class="meta-pill">Focus: Operating Systems, C/POSIX, DBMS, Embedded</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <span class="edu-badge">Grade 12</span>
+          <h3 class="edu-degree">Higher Secondary Education — Class XII</h3>
+          <div class="edu-spec">Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
+          <div class="edu-meta">
+            <span class="meta-pill">Completed</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <span class="edu-badge">Grade 11</span>
+          <h3 class="edu-degree">Higher Secondary Education — Class XI</h3>
+          <div class="edu-spec">Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
+          <div class="edu-meta">
+            <span class="meta-pill">Completed</span>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <span class="edu-badge">Grade 10</span>
+          <h3 class="edu-degree">Secondary School Education — Class X</h3>
+          <div class="edu-spec">Secondary School Certificate</div>
+          <div class="edu-meta">
+            <span class="meta-pill">Completed</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Experience, Honors & Campus Activities Timeline -->
-  <section id="experience">
+  <!-- Achievements & Campus Activities Section (Branch Topper Rank-2 kept exclusively here) -->
+  <section id="achievements">
     <div class="container">
-      <h2 class="section-title">Experience, Honors &amp; Campus Involvement</h2>
+      <h2 class="section-title">Achievements &amp; Campus Involvement</h2>
       <p class="section-subtitle">
-        Academic honors, technical clubs, systems engineering projects, and hardware prototyping milestones.
+        Academic honors and student organization activities at VIT Chennai.
       </p>
 
       <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">
+            2025 – 2026 (1st Year) <span class="status-tag">Academic Achievement</span>
+          </div>
+          <h3 class="timeline-role">Branch Topper — Rank 2 (B.Tech CSE Core)</h3>
+          <div class="timeline-org">Vellore Institute of Technology, Chennai</div>
+          <p class="timeline-desc">
+            Secured <strong>2nd Rank</strong> across the B.Tech Computer Science and Engineering (Core) branch in the first academic year.
+          </p>
+        </div>
+
         <div class="timeline-item">
           <div class="timeline-date">
             Fall 2026–2027 – Present <span class="status-tag">Active</span>
@@ -875,52 +819,19 @@
           <h3 class="timeline-role">Club Member — Mathematics Club</h3>
           <div class="timeline-org">Vellore Institute of Technology, Chennai</div>
           <p class="timeline-desc">
-            Joined in the Fall 2026–2027 semester; participating in mathematical problem-solving workshops, discrete mathematics discussions, and analytical modeling sessions relevant to algorithms and graph theory.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">
-            2025 – 2026 (1st Year) <span class="status-tag">Academic Honor</span>
-          </div>
-          <h3 class="timeline-role">Branch Topper — Rank 2 (B.Tech CSE Core)</h3>
-          <div class="timeline-org">Vellore Institute of Technology, Chennai</div>
-          <p class="timeline-desc">
-            Secured <strong>Rank 2</strong> across the B.Tech Computer Science and Engineering (Core) branch in the first academic year.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">
-            2026 – Present <span class="status-tag">Active</span>
-          </div>
-          <h3 class="timeline-role">Independent Linux &amp; Systems Runtime Developer</h3>
-          <div class="timeline-org">Open-Source Systems Engineering (GitHub)</div>
-          <p class="timeline-desc">
-            Designed and implemented low-level C11 utilities from scratch, including a namespace-isolated Linux container runtime (<code>nbox</code>) and a POSIX shell with live <code>/proc</code> kernel inspection (<code>nsh</code>).
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">
-            Jan 2026 – Apr 2026
-          </div>
-          <h3 class="timeline-role">Embedded Systems &amp; Database Engineering Projects</h3>
-          <div class="timeline-org">Vellore Institute of Technology, Chennai</div>
-          <p class="timeline-desc">
-            Led firmware development for the <em>VisionGuard</em> Arduino Uno assistive navigation &amp; SOS prototype and engineered the dual-engine <em>Smart Customer Support Management System</em> across Oracle PL/SQL and Neo4j Aura.
+            Joined in the Fall 2026–2027 semester; participating in mathematical problem-solving sessions, discrete structures discussions, and analytical workshops supporting DSA and AI/ML.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects Section (Clicking any project card opens its exact GitHub repo directly) -->
+  <!-- Projects Section (Clicking any project card opens its GitHub repo directly) -->
   <section id="projects">
     <div class="container">
-      <h2 class="section-title">Featured Projects</h2>
+      <h2 class="section-title">Projects</h2>
       <p class="section-subtitle">
-        Click any project card below to open its full source code, architecture files, and documentation on GitHub.
+        Click any project card below to open its source code and documentation on GitHub.
       </p>
 
       <div class="projects-grid">
@@ -929,30 +840,21 @@
         <a href="https://github.com/mdnoufal2008-gif/linux-container-runtime" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
             <h3 class="project-title">Lightweight Linux Container Runtime (nbox)</h3>
-            <span class="project-tag">Linux Kernel &bull; Virtualization</span>
+            <span class="project-tag">Systems Software</span>
           </div>
           <p class="project-desc">
-            Minimal OS-level container runtime written in C11 from scratch using raw Linux syscalls to isolate process trees, hostnames, mount points, and memory limits without high-level daemon overhead.
+            Minimal OS-level container runtime written in C11 using raw Linux syscalls to isolate process trees, hostnames, mount points, and memory limits without daemon overhead.
           </p>
           <ul class="project-highlights">
-            <li>Isolates PID, UTS, and Mount namespaces via <code>clone()</code> with private mount propagation (<code>MS_REC | MS_PRIVATE</code>)</li>
-            <li>Jails root filesystem via <code>chroot()</code> and mounts an isolated container-local <code>/proc</code> pseudo-filesystem</li>
-            <li>Enforces hard RAM limits dynamically through the Linux <code>cgroups v2</code> (<code>memory.max</code>) interface</li>
-            <li>Zero-warning compilation under <code>gcc -Wall -Wextra -std=c11 -O2</code> with automated Alpine minirootfs Makefile</li>
+            <li>Isolates PID, UTS, and Mount namespaces via <code>clone()</code> with private mount propagation</li>
+            <li>Jails root filesystem via <code>chroot()</code> and mounts an isolated container-local <code>/proc</code></li>
+            <li>Enforces hard RAM limits dynamically through the Linux <code>cgroups v2</code> interface</li>
+            <li>Zero-warning compilation under <code>gcc -Wall -Wextra -std=c11 -O2</code> with automated Makefile</li>
           </ul>
-          <div class="terminal-preview">
-            <div><span class="prompt">$</span> sudo ./nbox ./rootfs 67108864 /bin/sh</div>
-            <div>nbox-container</div>
-            <div><span class="prompt">/ #</span> ps aux</div>
-            <div>PID   USER     TIME  COMMAND</div>
-            <div>  1   root     0:00  /bin/sh</div>
-            <div>  3   root     0:00  ps aux</div>
-          </div>
           <div class="tech-row">
             <span class="tech-pill">C11</span>
             <span class="tech-pill">Linux Namespaces</span>
             <span class="tech-pill">cgroups v2</span>
-            <span class="tech-pill">clone() / chroot()</span>
             <span class="tech-pill">Makefile</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
@@ -962,27 +864,21 @@
         <a href="https://github.com/mdnoufal2008-gif/posix-shell-procmon" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
             <h3 class="project-title">POSIX User-Space Shell &amp; Process Monitor (nsh)</h3>
-            <span class="project-tag">POSIX &bull; OS Internals</span>
+            <span class="project-tag">Systems Software</span>
           </div>
           <p class="project-desc">
-            Interactive Unix command-line interpreter and live kernel process inspector built in C11 using direct POSIX process control, file-descriptor manipulation, and <code>procfs</code> parsing.
+            Interactive Unix command-line interpreter and live process inspector built in C11 using direct POSIX process control, file-descriptor manipulation, and <code>procfs</code> parsing.
           </p>
           <ul class="project-highlights">
-            <li>Executes foreground and background (<code>&amp;</code>) jobs via <code>fork()</code>, <code>execvp()</code>, and non-blocking <code>waitpid()</code></li>
-            <li>Implements single-stage IPC pipelines (<code>cmd1 | cmd2</code>) and I/O file redirection (<code>&lt;</code>, <code>&gt;</code>) via <code>pipe()</code> and <code>dup2()</code></li>
-            <li>Prevents zombie processes using asynchronous <code>SIGCHLD</code> handlers while isolating interactive <code>SIGINT</code> signals</li>
-            <li>Built-in <code>procmon &lt;pid&gt;</code> command parses <code>/proc/[pid]/status</code> for process state, PPID, <code>VmRSS</code>, and thread count</li>
+            <li>Executes foreground and background (<code>&amp;</code>) jobs via <code>fork()</code>, <code>execvp()</code>, and <code>waitpid()</code></li>
+            <li>Implements IPC pipelines (<code>cmd1 | cmd2</code>) and file redirection (<code>&lt;</code>, <code>&gt;</code>) via <code>pipe()</code> and <code>dup2()</code></li>
+            <li>Prevents zombie processes using asynchronous <code>SIGCHLD</code> handlers while isolating <code>SIGINT</code></li>
+            <li>Built-in <code>procmon &lt;pid&gt;</code> inspects <code>/proc/[pid]/status</code> for state, PPID, memory RSS, and threads</li>
           </ul>
-          <div class="terminal-preview">
-            <div><span class="prompt">nsh&gt;</span> ps -e | grep nsh &gt; proc.txt</div>
-            <div><span class="prompt">nsh&gt;</span> procmon 1</div>
-            <div><span class="dim">[procmon]</span> PID: 1 | State: S (sleeping) | PPID: 0 | VmRSS: 12480 kB | Threads: 1</div>
-          </div>
           <div class="tech-row">
             <span class="tech-pill">C11</span>
-            <span class="tech-pill">POSIX Syscalls</span>
-            <span class="tech-pill">pipe() / dup2()</span>
-            <span class="tech-pill">SIGCHLD / SIGINT</span>
+            <span class="tech-pill">POSIX API</span>
+            <span class="tech-pill">IPC Pipelines</span>
             <span class="tech-pill">/proc Filesystem</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
@@ -992,52 +888,22 @@
         <a href="https://github.com/mdnoufal2008-gif/visionguard-assistive-sos" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
             <h3 class="project-title">VisionGuard — Obstacle Detection &amp; Emergency SOS Aid</h3>
-            <span class="project-tag">Embedded C &bull; Cyber-Physical Systems</span>
+            <span class="project-tag">Embedded Software</span>
           </div>
           <p class="project-desc">
-            Real-time assistive navigation and emergency distress system engineered on the Arduino Uno (ATmega328P) microcontroller for visually impaired users, paired with the VisionGuard Bluetooth telemetry interface.
+            Real-time assistive navigation and emergency distress system engineered on the Arduino Uno (ATmega328P) microcontroller for visually impaired users, paired with Bluetooth telemetry.
           </p>
           <ul class="project-highlights">
-            <li>Multi-sample filtered HC-SR04 ultrasonic time-of-flight ranging (<code>2–400 cm</code>) eliminating <code>&lt; 3 cm</code> sensor blind-zone noise</li>
-            <li>Distance-proportional acoustic feedback via an <code>85 dB</code> piezo buzzer with <code>0.20 s – 0.25 s</code> obstacle alert latency</li>
-            <li>Hardware-debounced tactile SOS trigger (<code>D7</code>, internal pull-up) dispatching structured JSON distress packets over UART</li>
-            <li>Real-time HC-05 Bluetooth serial telemetry streaming battery status, live obstacle distance, and SOS alerts to VisionGuard UI</li>
+            <li>Multi-sample filtered HC-SR04 ultrasonic ranging (<code>2–400 cm</code>) eliminating blind-zone noise</li>
+            <li>Distance-proportional acoustic feedback via an <code>85 dB</code> piezo buzzer with low alert latency</li>
+            <li>Hardware-debounced tactile SOS trigger dispatching structured JSON distress packets over UART</li>
+            <li>Real-time HC-05 Bluetooth serial telemetry streaming battery status, distance, and SOS alerts</li>
           </ul>
-
-          <!-- Hardware Prototype, Architecture & UI Visuals -->
-          <div class="project-gallery">
-            <div class="gallery-item">
-              <img
-                src="assets/visionguard-architecture.png"
-                alt="VisionGuard System Block and Circuit Diagram"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">System Block &amp; Circuit Architecture</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/visionguard-prototype.jpg"
-                alt="Arduino Uno Breadboard Hardware Prototype"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">ATmega328P Hardware Prototype</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/visionguard-ui.jpg"
-                alt="VisionGuard Companion Application UI"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">VisionGuard Bluetooth Telemetry UI</div>
-            </div>
-          </div>
-
           <div class="tech-row">
             <span class="tech-pill">Embedded C/C++</span>
-            <span class="tech-pill">Arduino Uno (ATmega328P)</span>
-            <span class="tech-pill">HC-SR04 Ultrasonic</span>
-            <span class="tech-pill">HC-05 Bluetooth UART</span>
-            <span class="tech-pill">Hardware Prototyping</span>
+            <span class="tech-pill">Arduino Uno</span>
+            <span class="tech-pill">HC-SR04</span>
+            <span class="tech-pill">Bluetooth UART</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
         </a>
@@ -1046,52 +912,22 @@
         <a href="https://github.com/mdnoufal2008-gif/smart-support-dbms-neo4j" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
             <h3 class="project-title">Smart Customer Support Management System (Oracle + Neo4j)</h3>
-            <span class="project-tag">DBMS &bull; Graph Database &bull; Full-Stack</span>
+            <span class="project-tag">Full-Stack &amp; Database Engineering</span>
           </div>
           <p class="project-desc">
-            Dual-engine database architecture modeling an enterprise customer support ticketing, AI recommendation, and resolution pipeline across Oracle SQL/PL-SQL and Neo4j Aura Graph Database, complete with a live Node.js/Express operations console.
+            Dual-engine database architecture modeling a customer support ticketing, AI recommendation, and resolution pipeline across Oracle SQL/PL-SQL and Neo4j Aura Graph Database with a Node.js/Express operations console.
           </p>
           <ul class="project-highlights">
-            <li>Normalized 12-table Oracle RDBMS schema with <code>CHECK</code> constraints, 5 validation triggers, and <code>SUPPORT_PKG</code> PL/SQL package</li>
-            <li>Migrated 12 tables and 12 foreign keys into a 10-label, 10-relationship Neo4j property graph (37 nodes, 41 edges) on Neo4j Aura</li>
-            <li>Replaced 4-table SQL <code>JOIN</code> chains with single multi-hop Cypher traversals and shortest-path knowledge recommendations</li>
-            <li>Built a Node.js + Express + <code>neo4j-driver</code> web portal for live ticket creation, status updates, and agent workload analytics</li>
+            <li>Normalized 12-table Oracle RDBMS schema with constraints, 5 triggers, and <code>SUPPORT_PKG</code> PL/SQL package</li>
+            <li>Migrated relational entities into a 10-label, 10-relationship Neo4j property graph on Neo4j Aura</li>
+            <li>Replaced multi-table SQL joins with single multi-hop Cypher traversals and shortest-path article recommendations</li>
+            <li>Built a Node.js + Express + <code>neo4j-driver</code> web portal for live ticket routing and workload analytics</li>
           </ul>
-
-          <!-- Relational Schema & Neo4j Graph Architecture Visuals -->
-          <div class="project-gallery">
-            <div class="gallery-item">
-              <img
-                src="assets/dbms-relational-schema.png"
-                alt="12-Table Relational Schema Diagram"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">12-Table Oracle Relational Schema</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/dbms-neo4j-model.png"
-                alt="Neo4j Property Graph Model Design"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">Neo4j Property Graph Model</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/dbms-aura-graph.png"
-                alt="Neo4j Aura 37-Node Graph Visualization"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">Neo4j Aura Live Graph (37 Nodes)</div>
-            </div>
-          </div>
-
           <div class="tech-row">
             <span class="tech-pill">Oracle SQL / PL-SQL</span>
-            <span class="tech-pill">Neo4j Aura</span>
-            <span class="tech-pill">Cypher</span>
+            <span class="tech-pill">Neo4j &amp; Cypher</span>
             <span class="tech-pill">Node.js &amp; Express</span>
-            <span class="tech-pill">Schema Migration</span>
+            <span class="tech-pill">REST API</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
         </a>
@@ -1105,52 +941,49 @@
     <div class="container">
       <h2 class="section-title">Technical Skills</h2>
       <p class="section-subtitle">
-        Systems programming languages, kernel primitives, embedded interfaces, and database engines.
+        Core programming languages, algorithmic foundations, software engineering tools, and databases.
       </p>
 
       <div class="skills-grid">
         <div class="skill-box">
-          <h3>Systems &amp; Programming Languages</h3>
+          <h3>Programming &amp; Problem Solving</h3>
           <div class="skill-badges">
+            <span class="skill-badge">Data Structures &amp; Algorithms (DSA)</span>
             <span class="skill-badge">C (C11)</span>
             <span class="skill-badge">C++</span>
             <span class="skill-badge">Python</span>
-            <span class="skill-badge">JavaScript (Node.js)</span>
-            <span class="skill-badge">POSIX Shell / Bash</span>
-            <span class="skill-badge">Embedded C</span>
+            <span class="skill-badge">JavaScript</span>
           </div>
         </div>
 
         <div class="skill-box">
-          <h3>Linux Kernel &amp; OS Internals</h3>
+          <h3>AI, ML &amp; Software Engineering</h3>
           <div class="skill-badges">
-            <span class="skill-badge">Linux Namespaces (PID, UTS, Mount)</span>
-            <span class="skill-badge">cgroups v2</span>
-            <span class="skill-badge">POSIX Syscalls (fork, clone, exec, pipe)</span>
-            <span class="skill-badge">Signal Handling (SIGCHLD, SIGINT)</span>
-            <span class="skill-badge">/proc Filesystem</span>
+            <span class="skill-badge">Artificial Intelligence &amp; ML Fundamentals</span>
+            <span class="skill-badge">Object-Oriented Design</span>
+            <span class="skill-badge">Node.js &amp; Express.js</span>
+            <span class="skill-badge">RESTful APIs</span>
+            <span class="skill-badge">Git &amp; GitHub</span>
           </div>
         </div>
 
         <div class="skill-box">
-          <h3>Database Systems &amp; Backend</h3>
+          <h3>Database Systems</h3>
           <div class="skill-badges">
             <span class="skill-badge">Oracle SQL &amp; PL/SQL</span>
             <span class="skill-badge">Neo4j Graph Database</span>
             <span class="skill-badge">Cypher Query Language</span>
-            <span class="skill-badge">Triggers, Cursors &amp; Packages</span>
-            <span class="skill-badge">Express.js &amp; REST APIs</span>
+            <span class="skill-badge">Relational Schema Design</span>
           </div>
         </div>
 
         <div class="skill-box">
-          <h3>Embedded Hardware &amp; Tooling</h3>
+          <h3>Systems &amp; Embedded</h3>
           <div class="skill-badges">
-            <span class="skill-badge">Arduino Uno (ATmega328P)</span>
-            <span class="skill-badge">HC-SR04 &amp; HC-05 UART</span>
-            <span class="skill-badge">GCC (-Wall -Wextra)</span>
-            <span class="skill-badge">GNU Make</span>
-            <span class="skill-badge">Git &amp; GitHub</span>
+            <span class="skill-badge">Linux &amp; POSIX Internals</span>
+            <span class="skill-badge">Embedded C (Arduino Uno)</span>
+            <span class="skill-badge">GCC &amp; GNU Make</span>
+            <span class="skill-badge">Bash / Shell</span>
           </div>
         </div>
       </div>
@@ -1162,12 +995,12 @@
     <div class="container">
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-subtitle">
-        Open to systems engineering internships, kernel/infrastructure projects, and database architecture collaborations.
+        Open to software engineering, AI/ML, and software development internships and collaborations.
       </p>
 
       <div class="contact-card">
         <p>
-          Explore my repositories on GitHub or reach out directly via email for systems programming, Linux infrastructure, embedded hardware, or graph database opportunities.
+          Explore my repositories on GitHub or reach out directly via email for software development, AI/ML, and engineering opportunities.
         </p>
         <div class="contact-links">
           <a href="https://github.com/mdnoufal2008-gif" target="_blank" rel="noopener" class="btn btn-primary">
