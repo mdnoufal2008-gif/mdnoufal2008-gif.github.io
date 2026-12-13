@@ -480,12 +480,6 @@
       margin-bottom: 0.5rem;
     }
 
-    .timeline-sub {
-      font-size: 0.92rem;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-
     .timeline-desc {
       font-size: 0.94rem;
       color: var(--text-muted);
@@ -587,41 +581,6 @@
 
     .terminal-preview .prompt {
       color: var(--accent);
-    }
-
-    .terminal-preview .dim {
-      color: #64748b;
-    }
-
-    .project-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .gallery-item {
-      background: #0f172a;
-      border: 1px solid #26354d;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-caption {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      padding: 0.45rem 0.7rem;
-      text-align: center;
-      border-top: 1px solid #1e293b;
     }
 
     .tech-row {
@@ -786,15 +745,10 @@
       .hero-photo-wrap {
         order: -1;
       }
-
-      .project-gallery {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     @media (max-width: 560px) {
-      .about-cards,
-      .project-gallery {
+      .about-cards {
         grid-template-columns: 1fr;
       }
 
@@ -847,11 +801,11 @@
           <img
             src="assets/profile.jpg"
             alt="S. Mohamed Noufal"
-            onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='flex';"
+            onerror="handleProfileFallback(this)"
           />
           <div id="photo-placeholder" class="photo-fallback">
             <strong>assets/profile.jpg</strong>
-            <span style="margin-top:0.5rem;">Place your portrait photo at assets/profile.jpg</span>
+            <span style="margin-top:0.5rem;">Place your uncorrupted portrait photo at assets/profile.jpg</span>
           </div>
         </div>
       </div>
@@ -1102,144 +1056,89 @@
             <span class="tech-pill">C11</span>
             <span class="tech-pill">Linux Namespaces</span>
             <span class="tech-pill">cgroups v2</span>
-            <span class="tech-pill">clone() / chroot()</span>
+            <span class="tech-pill">Syscalls</span>
             <span class="tech-pill">Makefile</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
         </a>
 
-        <!-- Project 3: posix-shell-procmon (nsh) -->
-        <a href="https://github.com/mdnoufal2008-gif/posix-shell-procmon" target="_blank" rel="noopener" class="project-card-link">
+        <!-- Project 3: linux-shell-proc-inspector (nsh) -->
+        <a href="https://github.com/mdnoufal2008-gif/linux-shell-proc-inspector" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
-            <h3 class="project-title">POSIX User-Space Shell &amp; Process Monitor (nsh)</h3>
-            <span class="project-tag">POSIX &bull; OS Internals</span>
+            <h3 class="project-title">Custom POSIX Shell &amp; /proc Kernel Inspector (nsh)</h3>
+            <span class="project-tag">Systems Programming &bull; Linux</span>
           </div>
           <p class="project-desc">
-            Interactive Unix command-line interpreter and live kernel process inspector built in C11 using direct POSIX process control, file-descriptor manipulation, and <code>procfs</code> parsing.
+            Interactive POSIX command-line shell implemented in C11 featuring multi-stage pipelines, file descriptor I/O redirection, and built-in inspection of live Linux kernel <code>/proc</code> metrics.
           </p>
           <ul class="project-highlights">
-            <li>Executes foreground and background (<code>&amp;</code>) jobs via <code>fork()</code>, <code>execvp()</code>, and non-blocking <code>waitpid()</code></li>
-            <li>Implements single-stage IPC pipelines (<code>cmd1 | cmd2</code>) and I/O file redirection (<code>&lt;</code>, <code>&gt;</code>) via <code>pipe()</code> and <code>dup2()</code></li>
-            <li>Prevents zombie processes using asynchronous <code>SIGCHLD</code> handlers while isolating interactive <code>SIGINT</code> signals</li>
-            <li>Built-in <code>procmon &lt;pid&gt;</code> command parses <code>/proc/[pid]/status</code> for process state, PPID, <code>VmRSS</code>, and thread count</li>
+            <li>Supports chained pipes (<code>cmd1 | cmd2 | cmd3</code>) and input/output redirection (<code>&lt;</code>, <code>&gt;</code>, <code>&gt;&gt;</code>)</li>
+            <li>Built-in <code>procinfo</code> command parsing <code>/proc/meminfo</code>, <code>/proc/cpuinfo</code>, <code>/proc/loadavg</code>, and per-PID status</li>
+            <li>Safe foreground process group signal handling (<code>SIGINT</code> / <code>SIGTSTP</code>) and zombie process reaping</li>
+            <li>Modular lexer, parser, and executor architecture compiled cleanly with strict POSIX C11 flags</li>
           </ul>
           <div class="terminal-preview">
-            <div><span class="prompt">nsh&gt;</span> ps -e | grep nsh &gt; proc.txt</div>
-            <div><span class="prompt">nsh&gt;</span> procmon 1</div>
-            <div><span class="dim">[procmon]</span> PID: 1 | State: S (sleeping) | PPID: 0 | VmRSS: 12480 kB | Threads: 1</div>
+            <div><span class="prompt">nsh&gt;</span> procinfo mem</div>
+            <div>MemTotal:       16384000 kB | MemAvailable:   11245600 kB</div>
+            <div><span class="prompt">nsh&gt;</span> ps aux | grep nsh | wc -l</div>
+            <div>1</div>
           </div>
           <div class="tech-row">
             <span class="tech-pill">C11</span>
-            <span class="tech-pill">POSIX Syscalls</span>
-            <span class="tech-pill">pipe() / dup2()</span>
-            <span class="tech-pill">SIGCHLD / SIGINT</span>
+            <span class="tech-pill">POSIX API</span>
             <span class="tech-pill">/proc Filesystem</span>
+            <span class="tech-pill">IPC Pipes</span>
+            <span class="tech-pill">GCC</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
         </a>
 
-        <!-- Project 4: VisionGuard Obstacle Detection & SOS Aid -->
-        <a href="https://github.com/mdnoufal2008-gif/visionguard-assistive-sos" target="_blank" rel="noopener" class="project-card-link">
+        <!-- Project 4: Smart Customer Support Management System -->
+        <a href="https://github.com/mdnoufal2008-gif/smart-customer-support-system" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
-            <h3 class="project-title">VisionGuard — Obstacle Detection &amp; Emergency SOS Aid</h3>
-            <span class="project-tag">Embedded C &bull; Cyber-Physical Systems</span>
+            <h3 class="project-title">Smart Customer Support Management System (Polyglot DB)</h3>
+            <span class="project-tag">Oracle PL/SQL &bull; Neo4j Graph DB</span>
           </div>
           <p class="project-desc">
-            Real-time assistive navigation and emergency distress system engineered on the Arduino Uno (ATmega328P) microcontroller for visually impaired users, paired with the VisionGuard Bluetooth telemetry interface.
+            Enterprise-grade polyglot customer support platform combining Oracle PL/SQL transactional integrity with Neo4j graph traversal for automated agent routing, SLA monitoring, and escalation analytics.
           </p>
           <ul class="project-highlights">
-            <li>Multi-sample filtered HC-SR04 ultrasonic time-of-flight ranging (<code>2–400 cm</code>) eliminating <code>&lt; 3 cm</code> sensor blind-zone noise</li>
-            <li>Distance-proportional acoustic feedback via an <code>85 dB</code> piezo buzzer with <code>0.20 s – 0.25 s</code> obstacle alert latency</li>
-            <li>Hardware-debounced tactile SOS trigger (<code>D7</code>, internal pull-up) dispatching structured JSON distress packets over UART</li>
-            <li>Real-time HC-05 Bluetooth serial telemetry streaming battery status, live obstacle distance, and SOS alerts to VisionGuard UI</li>
+            <li>Normalized relational schema in Oracle Database with automated PL/SQL triggers, packages, and SLA breach alerts</li>
+            <li>Graph data model in Neo4j Aura mapping customer-ticket-agent-skill relationships via Cypher queries</li>
+            <li>Skill-based automated ticket routing reducing resolution bottlenecks across support tiers</li>
+            <li>Complete DDL/DML scripts, Cypher graph loaders, and analytical reporting queries</li>
           </ul>
-
-          <div class="project-gallery">
-            <div class="gallery-item">
-              <img
-                src="assets/visionguard-architecture.png"
-                alt="VisionGuard System Block and Circuit Diagram"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">System Block &amp; Circuit Architecture</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/visionguard-prototype.jpg"
-                alt="Arduino Uno Breadboard Hardware Prototype"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">ATmega328P Hardware Prototype</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/visionguard-ui.jpg"
-                alt="VisionGuard Companion Application UI"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">VisionGuard Bluetooth Telemetry UI</div>
-            </div>
-          </div>
-
           <div class="tech-row">
-            <span class="tech-pill">Embedded C/C++</span>
-            <span class="tech-pill">Arduino Uno (ATmega328P)</span>
-            <span class="tech-pill">HC-SR04 Ultrasonic</span>
-            <span class="tech-pill">HC-05 Bluetooth UART</span>
-            <span class="tech-pill">Hardware Prototyping</span>
-          </div>
-          <span class="project-cta">Open GitHub Repository &rarr;</span>
-        </a>
-
-        <!-- Project 5: Smart Customer Support Management System (Oracle + Neo4j + Node.js) -->
-        <a href="https://github.com/mdnoufal2008-gif/smart-support-dbms-neo4j" target="_blank" rel="noopener" class="project-card-link">
-          <div class="project-header">
-            <h3 class="project-title">Smart Customer Support Management System (Oracle + Neo4j)</h3>
-            <span class="project-tag">DBMS &bull; Graph Database &bull; Full-Stack</span>
-          </div>
-          <p class="project-desc">
-            Dual-engine database architecture modeling an enterprise customer support ticketing, AI recommendation, and resolution pipeline across Oracle SQL/PL-SQL and Neo4j Aura Graph Database, complete with a live Node.js/Express operations console.
-          </p>
-          <ul class="project-highlights">
-            <li>Normalized 12-table Oracle RDBMS schema with <code>CHECK</code> constraints, 5 validation triggers, and <code>SUPPORT_PKG</code> PL/SQL package</li>
-            <li>Migrated 12 tables and 12 foreign keys into a 10-label, 10-relationship Neo4j property graph (37 nodes, 41 edges) on Neo4j Aura</li>
-            <li>Replaced 4-table SQL <code>JOIN</code> chains with single multi-hop Cypher traversals and shortest-path knowledge recommendations</li>
-            <li>Built a Node.js + Express + <code>neo4j-driver</code> web portal for live ticket creation, status updates, and agent workload analytics</li>
-          </ul>
-
-          <div class="project-gallery">
-            <div class="gallery-item">
-              <img
-                src="assets/dbms-relational-schema.png"
-                alt="12-Table Relational Schema Diagram"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">12-Table Oracle Relational Schema</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/dbms-neo4j-model.png"
-                alt="Neo4j Property Graph Model Design"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">Neo4j Property Graph Model</div>
-            </div>
-            <div class="gallery-item">
-              <img
-                src="assets/dbms-aura-graph.png"
-                alt="Neo4j Aura 37-Node Graph Visualization"
-                onerror="this.parentElement.style.display='none';"
-              />
-              <div class="gallery-caption">Neo4j Aura Live Graph (37 Nodes)</div>
-            </div>
-          </div>
-
-          <div class="tech-row">
-            <span class="tech-pill">Oracle SQL / PL-SQL</span>
+            <span class="tech-pill">Oracle PL/SQL</span>
             <span class="tech-pill">Neo4j Aura</span>
             <span class="tech-pill">Cypher</span>
-            <span class="tech-pill">Node.js &amp; Express</span>
-            <span class="tech-pill">Schema Migration</span>
+            <span class="tech-pill">Database Design</span>
+            <span class="tech-pill">SQL</span>
+          </div>
+          <span class="project-cta">Open GitHub Repository &rarr;</span>
+        </a>
+
+        <!-- Project 5: VisionGuard (Clean Card Without Photos) -->
+        <a href="https://github.com/mdnoufal2008-gif/visionguard-assistive-device" target="_blank" rel="noopener" class="project-card-link">
+          <div class="project-header">
+            <h3 class="project-title">VisionGuard — Smart Assistive Navigation &amp; Emergency SOS System</h3>
+            <span class="project-tag">Embedded C++ &bull; Arduino Hardware</span>
+          </div>
+          <p class="project-desc">
+            Wearable obstacle detection and emergency alert prototype engineered on Arduino Uno for visually impaired navigation, providing real-time ultrasonic proximity feedback and Bluetooth SOS telemetry.
+          </p>
+          <ul class="project-highlights">
+            <li>HC-SR04 ultrasonic distance sensing with adaptive buzzer and haptic vibration frequency modulation</li>
+            <li>Dedicated hardware interrupt SOS trigger transmitting emergency alerts over HC-05 Bluetooth serial telemetry</li>
+            <li>Low-latency non-blocking embedded C++ firmware loop with noise filtering for reliable obstacle detection</li>
+            <li>Complete circuit schematics, pinout diagrams, breadboard prototype builds, and hardware test validation</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">Embedded C++</span>
+            <span class="tech-pill">Arduino Uno</span>
+            <span class="tech-pill">Ultrasonic HC-SR04</span>
+            <span class="tech-pill">Bluetooth HC-05</span>
+            <span class="tech-pill">Hardware Prototyping</span>
           </div>
           <span class="project-cta">Open GitHub Repository &rarr;</span>
         </a>
@@ -1251,27 +1150,36 @@
   <!-- Achievements Section -->
   <section id="achievements">
     <div class="container">
-      <h2 class="section-title">Achievements</h2>
+      <h2 class="section-title">Achievements &amp; Honors</h2>
       <p class="section-subtitle">
-        Academic excellence and competitive examination milestones.
+        Academic excellence, competitive examination performance, and engineering milestones.
       </p>
 
       <div class="achievements-grid">
         <div class="ach-card">
-          <div class="ach-num">01</div>
-          <h3 class="ach-title">VIT Chennai — B.Tech CSE (Core)</h3>
-          <div class="ach-award">&#129352; 2nd Branch Topper — 1st Year (2025–2026)</div>
+          <div class="ach-num">// 01</div>
+          <h3 class="ach-title">JEE Mains National Percentile</h3>
+          <div class="ach-award">90.62 Percentile &bull; NTA JEE Main</div>
           <p class="ach-desc">
-            Secured 2nd Rank across the B.Tech Computer Science and Engineering (Core) branch during the first academic year at Vellore Institute of Technology, Chennai.
+            Secured 90.62 percentile in the Joint Entrance Examination (Main) across Mathematics, Physics, and Chemistry, earning admission to B.Tech Computer Science and Engineering (Core) at VIT Chennai.
           </p>
         </div>
 
         <div class="ach-card">
-          <div class="ach-num">02</div>
-          <h3 class="ach-title">JEE Mains &amp; CBSE Board Examinations</h3>
-          <div class="ach-award">&#127942; 90.62 Percentile (JEE Mains) &bull; 98% (Grade 11) &bull; 91.8% (Grade 12)</div>
+          <div class="ach-num">// 02</div>
+          <h3 class="ach-title">Higher Secondary Academic Distinction</h3>
+          <div class="ach-award">98% in Grade 11 &bull; 91.8% in Grade 12 (CBSE)</div>
           <p class="ach-desc">
-            Achieved 90.62 percentile in JEE Mains alongside 98% in Grade 11, 91.8% in Grade 12, and 90.2% in Grade 10 CBSE examinations.
+            Maintained top academic standing in the Science &amp; Computer Science stream across higher secondary education following a 90.2% score in Grade 10 CBSE board examinations.
+          </p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-num">// 03</div>
+          <h3 class="ach-title">Systems &amp; Full-Stack Engineering Portfolio</h3>
+          <div class="ach-award">5 End-to-End Open-Source Repositories</div>
+          <p class="ach-desc">
+            Built and documented full-stack blockchain, Linux kernel namespace containerization, POSIX shell tooling, polyglot database architectures, and embedded assistive hardware prototypes.
           </p>
         </div>
       </div>
@@ -1283,52 +1191,55 @@
     <div class="container">
       <h2 class="section-title">Technical Skills</h2>
       <p class="section-subtitle">
-        Programming languages, web &amp; API development, algorithmic problem solving, AI/ML, and databases.
+        Core programming languages, systems technologies, databases, and full-stack development tools.
       </p>
 
       <div class="skills-grid">
         <div class="skill-box">
-          <h3>Programming &amp; Problem Solving</h3>
+          <h3>Programming Languages</h3>
           <div class="skill-badges">
-            <span class="skill-badge">Data Structures &amp; Algorithms (DSA)</span>
+            <span class="skill-badge">C (C11 / POSIX)</span>
+            <span class="skill-badge">C++ (Embedded &amp; DSA)</span>
             <span class="skill-badge">Java</span>
             <span class="skill-badge">Python</span>
-            <span class="skill-badge">C (C11)</span>
-            <span class="skill-badge">C++</span>
-            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">JavaScript (ES6+)</span>
+            <span class="skill-badge">SQL &amp; PL/SQL</span>
           </div>
         </div>
 
         <div class="skill-box">
-          <h3>Web Development &amp; APIs</h3>
+          <h3>Core CS &amp; Systems</h3>
+          <div class="skill-badges">
+            <span class="skill-badge">Data Structures &amp; Algorithms</span>
+            <span class="skill-badge">Linux Kernel &amp; Syscalls</span>
+            <span class="skill-badge">Namespaces &amp; cgroups v2</span>
+            <span class="skill-badge">Operating Systems</span>
+            <span class="skill-badge">Object-Oriented Programming</span>
+            <span class="skill-badge">DBMS &amp; Graph Modeling</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Web, Blockchain &amp; Databases</h3>
           <div class="skill-badges">
             <span class="skill-badge">React</span>
-            <span class="skill-badge">HTML5</span>
-            <span class="skill-badge">CSS3</span>
-            <span class="skill-badge">Node.js &amp; Express.js</span>
+            <span class="skill-badge">HTML5 &amp; CSS3</span>
             <span class="skill-badge">REST APIs</span>
+            <span class="skill-badge">Blockchain / Smart Contracts</span>
+            <span class="skill-badge">Oracle Database</span>
+            <span class="skill-badge">Neo4j Aura (Cypher)</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Tools &amp; Hardware</h3>
+          <div class="skill-badges">
             <span class="skill-badge">Git &amp; GitHub</span>
-          </div>
-        </div>
-
-        <div class="skill-box">
-          <h3>AI, ML &amp; Software Engineering</h3>
-          <div class="skill-badges">
-            <span class="skill-badge">Artificial Intelligence &amp; ML</span>
-            <span class="skill-badge">Object-Oriented Programming (OOP)</span>
-            <span class="skill-badge">Software Architecture</span>
-            <span class="skill-badge">System Design Basics</span>
-          </div>
-        </div>
-
-        <div class="skill-box">
-          <h3>Databases &amp; Systems</h3>
-          <div class="skill-badges">
-            <span class="skill-badge">Oracle SQL &amp; PL/SQL</span>
-            <span class="skill-badge">Neo4j &amp; Cypher</span>
-            <span class="skill-badge">DBMS</span>
-            <span class="skill-badge">Linux &amp; POSIX Internals</span>
-            <span class="skill-badge">Embedded C (Arduino Uno)</span>
+            <span class="skill-badge">Linux CLI / Bash</span>
+            <span class="skill-badge">GCC &amp; Makefiles</span>
+            <span class="skill-badge">Arduino Uno</span>
+            <span class="skill-badge">Embedded Sensors &amp; Bluetooth</span>
+            <span class="skill-badge">VS Code</span>
           </div>
         </div>
       </div>
@@ -1340,30 +1251,52 @@
     <div class="container">
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-subtitle">
-        Open to software engineering, AI/ML, and full-stack software development internships and collaborations.
+        Open to software engineering internships, systems programming collaborations, and AI/ML research projects.
       </p>
 
       <div class="contact-card">
         <p>
-          Explore my repositories on GitHub or reach out directly via email for software development, AI/ML, and engineering opportunities.
+          Feel free to explore my repositories on GitHub or reach out directly for project discussions and technical opportunities.
         </p>
         <div class="contact-links">
           <a href="https://github.com/mdnoufal2008-gif" target="_blank" rel="noopener" class="btn btn-primary">
-            GitHub (@mdnoufal2008-gif)
+            GitHub Profile
           </a>
-          <a href="mailto:mdnoufal2008@gmail.com" class="btn btn-outline">
-            mdnoufal2008@gmail.com
+          <a href="mailto:mohamednoufal2008@gmail.com" class="btn btn-outline">
+            Email Me
           </a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Footer -->
   <footer>
-    <div class="container">
-      &copy; 2026 S. Mohamed Noufal &bull; B.Tech Computer Science and Engineering, VIT Chennai
-    </div>
+    <p>&copy; 2026 S. Mohamed Noufal &bull; B.Tech Computer Science and Engineering, VIT Chennai</p>
   </footer>
+
+  <script>
+    function handleProfileFallback(img) {
+      const attempt = parseInt(img.getAttribute("data-attempt") || "0", 10);
+      const candidates = [
+        "assets/profile.jpeg",
+        "assets/profile.png",
+        "assets/profile.webp",
+        "profile.jpg",
+        "profile.jpeg",
+        "profile.png"
+      ];
+
+      if (attempt < candidates.length) {
+        img.setAttribute("data-attempt", String(attempt + 1));
+        img.src = candidates[attempt];
+        return;
+      }
+
+      img.style.display = "none";
+      document.getElementById("photo-placeholder").style.display = "flex";
+    }
+  </script>
 
 </body>
 </html>
