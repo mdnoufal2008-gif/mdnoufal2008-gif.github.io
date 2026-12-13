@@ -250,17 +250,6 @@
       display: block;
     }
 
-    .photo-fallback {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
     /* About & Interests Section */
     .about-grid {
       display: grid;
@@ -795,18 +784,14 @@
         </div>
       </div>
 
-      <!-- Standalone Portrait Card -->
+      <!-- Standalone Portrait Card (Auto-loads assets/profile.jpg or profile.jpg if present) -->
       <div class="hero-photo-wrap">
         <div class="hero-photo-card">
           <img
+            id="heroProfileImg"
             src="assets/profile.jpg"
             alt="S. Mohamed Noufal"
-            onerror="handleProfileFallback(this)"
           />
-          <div id="photo-placeholder" class="photo-fallback">
-            <strong>assets/profile.jpg</strong>
-            <span style="margin-top:0.5rem;">Place your uncorrupted portrait photo at assets/profile.jpg</span>
-          </div>
         </div>
       </div>
     </div>
@@ -1276,26 +1261,49 @@
   </footer>
 
   <script>
-    function handleProfileFallback(img) {
-      const attempt = parseInt(img.getAttribute("data-attempt") || "0", 10);
+    (function () {
+      const img = document.getElementById("heroProfileImg");
       const candidates = [
+        "assets/profile.jpg",
         "assets/profile.jpeg",
         "assets/profile.png",
         "assets/profile.webp",
         "profile.jpg",
         "profile.jpeg",
-        "profile.png"
+        "profile.png",
+        "watermarked_img_17106666325182636037.png"
       ];
+      let idx = 0;
 
-      if (attempt < candidates.length) {
-        img.setAttribute("data-attempt", String(attempt + 1));
-        img.src = candidates[attempt];
-        return;
-      }
+      // Styled SVG monogram fallback only if no local image file exists in the folder
+      const fallbackSvg =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="310" height="380" viewBox="0 0 310 380">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#162033"/>
+                <stop offset="100%" stop-color="#0b1120"/>
+              </linearGradient>
+            </defs>
+            <rect width="310" height="380" fill="url(#g)"/>
+            <circle cx="155" cy="145" r="54" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="155" y="156" text-anchor="middle" fill="#38bdf8" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700">MN</text>
+            <text x="155" y="242" text-anchor="middle" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600">S. Mohamed Noufal</text>
+            <text x="155" y="268" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">Save photo as profile.jpg</text>
+          </svg>`
+        );
 
-      img.style.display = "none";
-      document.getElementById("photo-placeholder").style.display = "flex";
-    }
+      img.onerror = function () {
+        idx++;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.onerror = null;
+          img.src = fallbackSvg;
+        }
+      };
+    })();
   </script>
 
 </body>
