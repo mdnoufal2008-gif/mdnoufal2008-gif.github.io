@@ -236,6 +236,10 @@
       box-shadow: 0 0 38px var(--accent-glow);
       overflow: hidden;
       background: var(--bg-card);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-photo-card img {
@@ -244,6 +248,17 @@
       object-fit: cover;
       object-position: center top;
       display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
     }
 
     /* About & Interests Section */
@@ -342,7 +357,7 @@
       border-radius: 6px;
     }
 
-    .edu-grade-highlight {
+    .edu-score-tag {
       display: inline-block;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
@@ -476,14 +491,15 @@
       color: var(--text-muted);
     }
 
-    /* Projects Section */
+    /* Projects Section — Clickable Cards */
     .projects-grid {
       display: flex;
       flex-direction: column;
       gap: 2.25rem;
     }
 
-    .project-card {
+    .project-card-link {
+      display: block;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
@@ -491,38 +507,11 @@
       transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .project-card:hover {
+    .project-card-link:hover {
       border-color: var(--accent);
       background: var(--bg-card-hover);
       transform: translateY(-3px);
       box-shadow: 0 12px 28px rgba(2, 6, 23, 0.55);
-    }
-
-    /* 3x2 Hardware Gallery Grid */
-    .project-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.65rem;
-    }
-
-    .gallery-slot {
-      background: #0f172a;
-      border: 1px solid #26354d;
-      border-radius: 10px;
-      height: 155px;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gallery-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .project-header {
@@ -541,7 +530,7 @@
       transition: color 0.2s ease;
     }
 
-    .project-card:hover .project-title {
+    .project-card-link:hover .project-title {
       color: var(--accent);
     }
 
@@ -584,18 +573,62 @@
       font-weight: 700;
     }
 
-    .tech-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.55rem;
+    .terminal-preview {
+      background: #080d19;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 1.35rem;
+      overflow-x: auto;
+    }
+
+    .terminal-preview .prompt {
+      color: var(--accent);
+    }
+
+    .terminal-preview .dim {
+      color: #64748b;
+    }
+
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .gallery-item {
+      background: #0f172a;
+      border: 1px solid #26354d;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0.45rem 0.7rem;
+      text-align: center;
+      border-top: 1px solid #1e293b;
     }
 
     .tech-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
 
     .tech-pill {
@@ -617,7 +650,7 @@
       gap: 0.4rem;
     }
 
-    .project-cta:hover {
+    .project-card-link:hover .project-cta {
       text-decoration: underline;
     }
 
@@ -800,7 +833,7 @@
         <h1 class="hero-name">S. Mohamed Noufal</h1>
         <p class="hero-role">Computer Science Engineering Undergraduate</p>
         <p class="hero-bio">
-          B.Tech Computer Science and Engineering (Core) student at VIT Chennai with strong foundations in Data Structures &amp; Algorithms (DSA), Software Development, Software Engineering, and Artificial Intelligence &amp; Machine Learning.
+          B.Tech Computer Science and Engineering (Core) undergraduate at VIT Chennai with strong foundations in Data Structures &amp; Algorithms (DSA), Software Development, Software Engineering, and Artificial Intelligence &amp; Machine Learning.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View My Projects</a>
@@ -812,15 +845,20 @@
       <div class="hero-photo-wrap">
         <div class="hero-photo-card">
           <img
-            src="data:image/jpeg;base64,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"
+            src="assets/profile.jpg"
             alt="S. Mohamed Noufal"
+            onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='flex';"
           />
+          <div id="photo-placeholder" class="photo-fallback">
+            <strong>assets/profile.jpg</strong>
+            <span style="margin-top:0.5rem;">Place your portrait photo at assets/profile.jpg</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About & Core Interests Section -->
+  <!-- About & Areas of Interest Section -->
   <section id="about">
     <div class="container">
       <h2 class="section-title">About &amp; Areas of Interest</h2>
@@ -870,7 +908,7 @@
     </div>
   </section>
 
-  <!-- Education Section (With Exact Percentage Marks Prominently Shown) -->
+  <!-- Education Section (With Exact Percentage & Percentile Marks) -->
   <section id="education">
     <div class="container">
       <h2 class="section-title">Education</h2>
@@ -883,7 +921,7 @@
         <div class="edu-card">
           <div class="edu-top-row">
             <span class="edu-badge">2025 – 2029</span>
-            <span class="edu-grade-highlight">Ongoing &bull; B.Tech CSE (Core)</span>
+            <span class="edu-score-tag">B.Tech CSE (Core) &bull; Pursuing</span>
           </div>
           <h3 class="edu-degree">B.Tech — Computer Science and Engineering</h3>
           <div class="edu-spec">Core Specialization (School of Computer Science and Engineering)</div>
@@ -894,47 +932,47 @@
           </div>
         </div>
 
-        <!-- 12th Grade -->
+        <!-- Grade 12 -->
         <div class="edu-card">
           <div class="edu-top-row">
             <span class="edu-badge">Mar 2024 – Apr 2025</span>
-            <span class="edu-grade-highlight">Marks: 91.8%</span>
+            <span class="edu-score-tag">Percentage: 91.8%</span>
           </div>
           <h3 class="edu-degree">Higher Secondary Education — Grade 12 (CBSE) &mdash; 91.8%</h3>
           <div class="edu-spec">Percentage Scored: 91.8% &bull; Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
           <div class="edu-inst">Laurel Secondary School (CBSE)</div>
           <div class="edu-meta">
-            <span class="meta-pill-score">Percentage: 91.8%</span>
+            <span class="meta-pill-score">Marks Percentage: 91.8%</span>
             <span class="meta-pill">2024 – 2025</span>
           </div>
         </div>
 
-        <!-- 11th Grade -->
+        <!-- Grade 11 -->
         <div class="edu-card">
           <div class="edu-top-row">
             <span class="edu-badge">Apr 2023 – Mar 2024</span>
-            <span class="edu-grade-highlight">Marks: 98%</span>
+            <span class="edu-score-tag">Percentage: 98%</span>
           </div>
           <h3 class="edu-degree">Higher Secondary Education — Grade 11 (CBSE) &mdash; 98%</h3>
           <div class="edu-spec">Percentage Scored: 98% &bull; Science Stream (Mathematics, Physics, Chemistry &amp; Computer Science)</div>
           <div class="edu-inst">Laurel Secondary School (CBSE)</div>
           <div class="edu-meta">
-            <span class="meta-pill-score">Percentage: 98%</span>
+            <span class="meta-pill-score">Marks Percentage: 98%</span>
             <span class="meta-pill">2023 – 2024</span>
           </div>
         </div>
 
-        <!-- 10th Grade -->
+        <!-- Grade 10 -->
         <div class="edu-card">
           <div class="edu-top-row">
             <span class="edu-badge">Apr 2022 – Apr 2023</span>
-            <span class="edu-grade-highlight">Marks: 90.2%</span>
+            <span class="edu-score-tag">Percentage: 90.2%</span>
           </div>
           <h3 class="edu-degree">Secondary School Education — Grade 10 (CBSE) &mdash; 90.2%</h3>
           <div class="edu-spec">Percentage Scored: 90.2% &bull; Secondary School Certificate</div>
           <div class="edu-inst">Brilliant CBSE School</div>
           <div class="edu-meta">
-            <span class="meta-pill-score">Percentage: 90.2%</span>
+            <span class="meta-pill-score">Marks Percentage: 90.2%</span>
             <span class="meta-pill">2022 – 2023</span>
           </div>
         </div>
@@ -943,13 +981,13 @@
         <div class="edu-card">
           <div class="edu-top-row">
             <span class="edu-badge">Mar 2023 – Mar 2025</span>
-            <span class="edu-grade-highlight">Score: 90.62 Percentile</span>
+            <span class="edu-score-tag">Percentile: 90.62%</span>
           </div>
           <h3 class="edu-degree">JEE Mains — Joint Entrance Examination &mdash; 90.62 Percentile</h3>
           <div class="edu-spec">Percentile Scored: 90.62% &bull; Engineering Entrance Examination (Mathematics, Physics &amp; Chemistry)</div>
           <div class="edu-inst">Laurel Secondary School (CBSE)</div>
           <div class="edu-meta">
-            <span class="meta-pill-score">Percentile: 90.62%</span>
+            <span class="meta-pill-score">JEE Mains Percentile: 90.62%</span>
             <span class="meta-pill">2023 – 2025</span>
           </div>
         </div>
@@ -960,53 +998,73 @@
   <!-- Experience / Campus Activities Section -->
   <section id="experience">
     <div class="container">
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title">Experience &amp; Campus Involvement</h2>
       <p class="section-subtitle">
-        Student organization roles and technical club participation at VIT Chennai.
+        Technical clubs, systems engineering projects, and hardware prototyping milestones.
       </p>
 
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-date">
-            Fall Sem 2026–27 – Present <span class="status-tag">Current</span>
+            Fall 2026–2027 – Present <span class="status-tag">Active</span>
           </div>
-          <h3 class="timeline-role">Club Member</h3>
-          <div class="timeline-org">Mathematics Club &mdash; VIT Chennai</div>
-          <div class="timeline-sub">Focus: Analytical Problem Solving, Discrete Mathematics &amp; AI/ML Foundations</div>
+          <h3 class="timeline-role">Club Member — Mathematics Club</h3>
+          <div class="timeline-org">Vellore Institute of Technology, Chennai</div>
           <p class="timeline-desc">
-            Active member of the Mathematics Club at Vellore Institute of Technology, Chennai since the Fall Semester 2026–2027, participating in problem-solving sessions and mathematical modeling discussions.
+            Joined in the Fall 2026–2027 semester; participating in mathematical problem-solving workshops, discrete mathematics discussions, and analytical modeling sessions relevant to algorithms and graph theory.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">
+            2026 – Present <span class="status-tag">Active</span>
+          </div>
+          <h3 class="timeline-role">Independent Linux &amp; Systems Runtime Developer</h3>
+          <div class="timeline-org">Open-Source Systems Engineering (GitHub)</div>
+          <p class="timeline-desc">
+            Designed and implemented low-level C11 utilities from scratch, including a namespace-isolated Linux container runtime (<code>nbox</code>) and a POSIX shell with live <code>/proc</code> kernel inspection (<code>nsh</code>).
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">
+            Jan 2026 – Apr 2026
+          </div>
+          <h3 class="timeline-role">Embedded Systems &amp; Database Engineering Projects</h3>
+          <div class="timeline-org">Vellore Institute of Technology, Chennai</div>
+          <p class="timeline-desc">
+            Led firmware development for the <em>VisionGuard</em> Arduino Uno assistive navigation &amp; SOS prototype and engineered the dual-engine <em>Smart Customer Support Management System</em> across Oracle PL/SQL and Neo4j Aura.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects Section (1st: HoneyChain + MDP Hardware Photo Gallery + Systems & DB Projects) -->
+  <!-- Projects Section (1st: HoneyChain + All Featured Projects) -->
   <section id="projects">
     <div class="container">
-      <h2 class="section-title">Projects</h2>
+      <h2 class="section-title">Featured Projects</h2>
       <p class="section-subtitle">
-        Blockchain/Web3 applications, hardware prototypes, systems engineering builds, and full-stack database systems.
+        Click any project card below to open its full source code, architecture files, and documentation on GitHub.
       </p>
 
       <div class="projects-grid">
 
-        <!-- Project 1: HoneyChain (Placed 1st as Requested) -->
-        <div class="project-card">
+        <!-- Project 1 (1st in List): HoneyChain -->
+        <a href="https://github.com/mdnoufal2008-gif/honeychain" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
-            <h3 class="project-title">HoneyChain — Decentralized Supply Chain &amp; Traceability Platform</h3>
-            <span class="project-tag">Blockchain &amp; Full-Stack Web</span>
+            <h3 class="project-title">HoneyChain — Blockchain-Based Supply Chain &amp; Traceability System</h3>
+            <span class="project-tag">Blockchain &bull; Full-Stack Web3</span>
           </div>
           <p class="project-desc">
-            End-to-end provenance and authenticity verification system built on decentralized ledger principles to track batches from origin to consumer with tamper-evident records and transparent verification.
+            Decentralized supply chain provenance and authenticity verification platform built to track product batches from origin to end consumer with tamper-evident records and real-time batch verification.
           </p>
           <ul class="project-highlights">
-            <li>Immutable batch registration and lifecycle tracking from producer harvest to retail distribution</li>
-            <li>Smart contract verification logic ensuring tamper-proof quality and origin records</li>
-            <li>Interactive web dashboard built with React, HTML5, CSS3, and REST APIs for instant batch lookup</li>
-            <li>End-to-end traceability workflow improving transparency and preventing counterfeit labeling</li>
+            <li>Immutable batch creation and end-to-end lifecycle tracking from producer harvest to retail distribution</li>
+            <li>Smart contract verification enforcing tamper-proof origin, quality, and ownership transitions</li>
+            <li>Interactive web application built with React, JavaScript, and REST APIs for instant QR/ID provenance lookup</li>
+            <li>Eliminates counterfeit labeling and increases consumer transparency across multi-tier supply chains</li>
           </ul>
-          <div class="tech-label">Technologies:</div>
           <div class="tech-row">
             <span class="tech-pill">Blockchain / Smart Contracts</span>
             <span class="tech-pill">React</span>
@@ -1014,141 +1072,177 @@
             <span class="tech-pill">REST API</span>
             <span class="tech-pill">HTML5 &amp; CSS3</span>
           </div>
-          <a href="https://github.com/mdnoufal2008-gif" target="_blank" rel="noopener" class="project-cta">
-            GitHub Repository &rarr;
-          </a>
-        </div>
+          <span class="project-cta">Open GitHub Repository &rarr;</span>
+        </a>
 
-        <!-- Project 2: VisionGuard Obstacle Detection & SOS Aid (With MDP Project Folder Gallery) -->
-        <div class="project-card">
-          <div class="project-gallery">
-            <div class="gallery-slot">
-              <img src="mdp-project/arduino-pinout.jpg" alt="Arduino Uno Pinout Diagram" />
-            </div>
-            <div class="gallery-slot">
-              <img src="mdp-project/circuit-diagram.jpg" alt="VisionGuard Circuit Schematic" />
-            </div>
-            <div class="gallery-slot">
-              <img src="mdp-project/hardware-setup-1.jpg" alt="VisionGuard Breadboard Prototype" />
-            </div>
-            <div class="gallery-slot">
-              <img src="mdp-project/hardware-setup-2.jpg" alt="Ultrasonic Sensor and Alert Testing" />
-            </div>
-            <div class="gallery-slot">
-              <img src="mdp-project/hardware-demo.jpg" alt="SOS Trigger Hardware Demonstration" />
-            </div>
-            <div class="gallery-slot">
-              <img src="mdp-project/telemetry-output.jpg" alt="Bluetooth Serial Telemetry Output" />
-            </div>
-          </div>
-
-          <div class="project-header">
-            <h3 class="project-title">VisionGuard — Obstacle Detection &amp; Emergency SOS Aid</h3>
-            <span class="project-tag">Embedded Hardware &amp; Software</span>
-          </div>
-          <p class="project-desc">
-            Real-time assistive navigation and emergency distress system engineered on the Arduino Uno (ATmega328P) microcontroller for visually impaired users, paired with Bluetooth serial telemetry.
-          </p>
-          <ul class="project-highlights">
-            <li>Multi-sample filtered HC-SR04 ultrasonic ranging (<code>2–400 cm</code>) eliminating blind-zone noise</li>
-            <li>Distance-proportional acoustic feedback via an <code>85 dB</code> piezo buzzer with low alert latency</li>
-            <li>Hardware-debounced tactile SOS trigger dispatching structured JSON distress packets over UART</li>
-            <li>Real-time HC-05 Bluetooth serial telemetry streaming battery status, distance, and SOS alerts</li>
-          </ul>
-          <div class="tech-label">Technologies:</div>
-          <div class="tech-row">
-            <span class="tech-pill">Embedded C/C++</span>
-            <span class="tech-pill">Arduino Uno</span>
-            <span class="tech-pill">HC-SR04 Ultrasonic Sensor</span>
-            <span class="tech-pill">HC-05 Bluetooth UART</span>
-            <span class="tech-pill">Piezo Buzzer</span>
-          </div>
-          <a href="https://github.com/mdnoufal2008-gif/visionguard-assistive-sos" target="_blank" rel="noopener" class="project-cta">
-            GitHub Repository &rarr;
-          </a>
-        </div>
-
-        <!-- Project 3: linux-container-runtime (nbox) -->
-        <div class="project-card">
+        <!-- Project 2: linux-container-runtime (nbox) -->
+        <a href="https://github.com/mdnoufal2008-gif/linux-container-runtime" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
             <h3 class="project-title">Lightweight Linux Container Runtime (nbox)</h3>
-            <span class="project-tag">Systems Software</span>
+            <span class="project-tag">Linux Kernel &bull; Virtualization</span>
           </div>
           <p class="project-desc">
-            Minimal OS-level container runtime written in C11 using raw Linux syscalls to isolate process trees, hostnames, mount points, and memory limits without daemon overhead.
+            Minimal OS-level container runtime written in C11 from scratch using raw Linux syscalls to isolate process trees, hostnames, mount points, and memory limits without high-level daemon overhead.
           </p>
           <ul class="project-highlights">
-            <li>Isolates PID, UTS, and Mount namespaces via <code>clone()</code> with private mount propagation</li>
-            <li>Jails root filesystem via <code>chroot()</code> and mounts an isolated container-local <code>/proc</code></li>
-            <li>Enforces hard RAM limits dynamically through the Linux <code>cgroups v2</code> interface</li>
-            <li>Zero-warning compilation under <code>gcc -Wall -Wextra -std=c11 -O2</code> with automated Makefile</li>
+            <li>Isolates PID, UTS, and Mount namespaces via <code>clone()</code> with private mount propagation (<code>MS_REC | MS_PRIVATE</code>)</li>
+            <li>Jails root filesystem via <code>chroot()</code> and mounts an isolated container-local <code>/proc</code> pseudo-filesystem</li>
+            <li>Enforces hard RAM limits dynamically through the Linux <code>cgroups v2</code> (<code>memory.max</code>) interface</li>
+            <li>Zero-warning compilation under <code>gcc -Wall -Wextra -std=c11 -O2</code> with automated Alpine minirootfs Makefile</li>
           </ul>
-          <div class="tech-label">Technologies:</div>
+          <div class="terminal-preview">
+            <div><span class="prompt">$</span> sudo ./nbox ./rootfs 67108864 /bin/sh</div>
+            <div>nbox-container</div>
+            <div><span class="prompt">/ #</span> ps aux</div>
+            <div>PID   USER     TIME  COMMAND</div>
+            <div>  1   root     0:00  /bin/sh</div>
+            <div>  3   root     0:00  ps aux</div>
+          </div>
           <div class="tech-row">
             <span class="tech-pill">C11</span>
             <span class="tech-pill">Linux Namespaces</span>
             <span class="tech-pill">cgroups v2</span>
+            <span class="tech-pill">clone() / chroot()</span>
             <span class="tech-pill">Makefile</span>
           </div>
-          <a href="https://github.com/mdnoufal2008-gif/linux-container-runtime" target="_blank" rel="noopener" class="project-cta">
-            GitHub Repository &rarr;
-          </a>
-        </div>
+          <span class="project-cta">Open GitHub Repository &rarr;</span>
+        </a>
 
-        <!-- Project 4: posix-shell-procmon (nsh) -->
-        <div class="project-card">
+        <!-- Project 3: posix-shell-procmon (nsh) -->
+        <a href="https://github.com/mdnoufal2008-gif/posix-shell-procmon" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
             <h3 class="project-title">POSIX User-Space Shell &amp; Process Monitor (nsh)</h3>
-            <span class="project-tag">Systems Software</span>
+            <span class="project-tag">POSIX &bull; OS Internals</span>
           </div>
           <p class="project-desc">
-            Interactive Unix command-line interpreter and live process inspector built in C11 using direct POSIX process control, file-descriptor manipulation, and <code>procfs</code> parsing.
+            Interactive Unix command-line interpreter and live kernel process inspector built in C11 using direct POSIX process control, file-descriptor manipulation, and <code>procfs</code> parsing.
           </p>
           <ul class="project-highlights">
-            <li>Executes foreground and background (<code>&amp;</code>) jobs via <code>fork()</code>, <code>execvp()</code>, and <code>waitpid()</code></li>
-            <li>Implements IPC pipelines (<code>cmd1 | cmd2</code>) and file redirection (<code>&lt;</code>, <code>&gt;</code>) via <code>pipe()</code> and <code>dup2()</code></li>
-            <li>Prevents zombie processes using asynchronous <code>SIGCHLD</code> handlers while isolating <code>SIGINT</code></li>
-            <li>Built-in <code>procmon &lt;pid&gt;</code> inspects <code>/proc/[pid]/status</code> for state, PPID, memory RSS, and threads</li>
+            <li>Executes foreground and background (<code>&amp;</code>) jobs via <code>fork()</code>, <code>execvp()</code>, and non-blocking <code>waitpid()</code></li>
+            <li>Implements single-stage IPC pipelines (<code>cmd1 | cmd2</code>) and I/O file redirection (<code>&lt;</code>, <code>&gt;</code>) via <code>pipe()</code> and <code>dup2()</code></li>
+            <li>Prevents zombie processes using asynchronous <code>SIGCHLD</code> handlers while isolating interactive <code>SIGINT</code> signals</li>
+            <li>Built-in <code>procmon &lt;pid&gt;</code> command parses <code>/proc/[pid]/status</code> for process state, PPID, <code>VmRSS</code>, and thread count</li>
           </ul>
-          <div class="tech-label">Technologies:</div>
+          <div class="terminal-preview">
+            <div><span class="prompt">nsh&gt;</span> ps -e | grep nsh &gt; proc.txt</div>
+            <div><span class="prompt">nsh&gt;</span> procmon 1</div>
+            <div><span class="dim">[procmon]</span> PID: 1 | State: S (sleeping) | PPID: 0 | VmRSS: 12480 kB | Threads: 1</div>
+          </div>
           <div class="tech-row">
             <span class="tech-pill">C11</span>
-            <span class="tech-pill">POSIX API</span>
-            <span class="tech-pill">IPC Pipelines</span>
+            <span class="tech-pill">POSIX Syscalls</span>
+            <span class="tech-pill">pipe() / dup2()</span>
+            <span class="tech-pill">SIGCHLD / SIGINT</span>
             <span class="tech-pill">/proc Filesystem</span>
           </div>
-          <a href="https://github.com/mdnoufal2008-gif/posix-shell-procmon" target="_blank" rel="noopener" class="project-cta">
-            GitHub Repository &rarr;
-          </a>
-        </div>
+          <span class="project-cta">Open GitHub Repository &rarr;</span>
+        </a>
 
-        <!-- Project 5: Smart Customer Support Management System -->
-        <div class="project-card">
+        <!-- Project 4: VisionGuard Obstacle Detection & SOS Aid -->
+        <a href="https://github.com/mdnoufal2008-gif/visionguard-assistive-sos" target="_blank" rel="noopener" class="project-card-link">
           <div class="project-header">
-            <h3 class="project-title">Smart Customer Support Management System (Oracle + Neo4j)</h3>
-            <span class="project-tag">Full-Stack &amp; Database Engineering</span>
+            <h3 class="project-title">VisionGuard — Obstacle Detection &amp; Emergency SOS Aid</h3>
+            <span class="project-tag">Embedded C &bull; Cyber-Physical Systems</span>
           </div>
           <p class="project-desc">
-            Dual-engine database architecture modeling a customer support ticketing, AI recommendation, and resolution pipeline across Oracle SQL/PL-SQL and Neo4j Aura Graph Database with a Node.js/Express operations console.
+            Real-time assistive navigation and emergency distress system engineered on the Arduino Uno (ATmega328P) microcontroller for visually impaired users, paired with the VisionGuard Bluetooth telemetry interface.
           </p>
           <ul class="project-highlights">
-            <li>Normalized 12-table Oracle RDBMS schema with constraints, 5 triggers, and <code>SUPPORT_PKG</code> PL/SQL package</li>
-            <li>Migrated relational entities into a 10-label, 10-relationship Neo4j property graph on Neo4j Aura</li>
-            <li>Replaced multi-table SQL joins with single multi-hop Cypher traversals and shortest-path article recommendations</li>
-            <li>Built a Node.js + Express + <code>neo4j-driver</code> web portal for live ticket routing and workload analytics</li>
+            <li>Multi-sample filtered HC-SR04 ultrasonic time-of-flight ranging (<code>2–400 cm</code>) eliminating <code>&lt; 3 cm</code> sensor blind-zone noise</li>
+            <li>Distance-proportional acoustic feedback via an <code>85 dB</code> piezo buzzer with <code>0.20 s – 0.25 s</code> obstacle alert latency</li>
+            <li>Hardware-debounced tactile SOS trigger (<code>D7</code>, internal pull-up) dispatching structured JSON distress packets over UART</li>
+            <li>Real-time HC-05 Bluetooth serial telemetry streaming battery status, live obstacle distance, and SOS alerts to VisionGuard UI</li>
           </ul>
-          <div class="tech-label">Technologies:</div>
+
+          <div class="project-gallery">
+            <div class="gallery-item">
+              <img
+                src="assets/visionguard-architecture.png"
+                alt="VisionGuard System Block and Circuit Diagram"
+                onerror="this.parentElement.style.display='none';"
+              />
+              <div class="gallery-caption">System Block &amp; Circuit Architecture</div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="assets/visionguard-prototype.jpg"
+                alt="Arduino Uno Breadboard Hardware Prototype"
+                onerror="this.parentElement.style.display='none';"
+              />
+              <div class="gallery-caption">ATmega328P Hardware Prototype</div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="assets/visionguard-ui.jpg"
+                alt="VisionGuard Companion Application UI"
+                onerror="this.parentElement.style.display='none';"
+              />
+              <div class="gallery-caption">VisionGuard Bluetooth Telemetry UI</div>
+            </div>
+          </div>
+
+          <div class="tech-row">
+            <span class="tech-pill">Embedded C/C++</span>
+            <span class="tech-pill">Arduino Uno (ATmega328P)</span>
+            <span class="tech-pill">HC-SR04 Ultrasonic</span>
+            <span class="tech-pill">HC-05 Bluetooth UART</span>
+            <span class="tech-pill">Hardware Prototyping</span>
+          </div>
+          <span class="project-cta">Open GitHub Repository &rarr;</span>
+        </a>
+
+        <!-- Project 5: Smart Customer Support Management System (Oracle + Neo4j + Node.js) -->
+        <a href="https://github.com/mdnoufal2008-gif/smart-support-dbms-neo4j" target="_blank" rel="noopener" class="project-card-link">
+          <div class="project-header">
+            <h3 class="project-title">Smart Customer Support Management System (Oracle + Neo4j)</h3>
+            <span class="project-tag">DBMS &bull; Graph Database &bull; Full-Stack</span>
+          </div>
+          <p class="project-desc">
+            Dual-engine database architecture modeling an enterprise customer support ticketing, AI recommendation, and resolution pipeline across Oracle SQL/PL-SQL and Neo4j Aura Graph Database, complete with a live Node.js/Express operations console.
+          </p>
+          <ul class="project-highlights">
+            <li>Normalized 12-table Oracle RDBMS schema with <code>CHECK</code> constraints, 5 validation triggers, and <code>SUPPORT_PKG</code> PL/SQL package</li>
+            <li>Migrated 12 tables and 12 foreign keys into a 10-label, 10-relationship Neo4j property graph (37 nodes, 41 edges) on Neo4j Aura</li>
+            <li>Replaced 4-table SQL <code>JOIN</code> chains with single multi-hop Cypher traversals and shortest-path knowledge recommendations</li>
+            <li>Built a Node.js + Express + <code>neo4j-driver</code> web portal for live ticket creation, status updates, and agent workload analytics</li>
+          </ul>
+
+          <div class="project-gallery">
+            <div class="gallery-item">
+              <img
+                src="assets/dbms-relational-schema.png"
+                alt="12-Table Relational Schema Diagram"
+                onerror="this.parentElement.style.display='none';"
+              />
+              <div class="gallery-caption">12-Table Oracle Relational Schema</div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="assets/dbms-neo4j-model.png"
+                alt="Neo4j Property Graph Model Design"
+                onerror="this.parentElement.style.display='none';"
+              />
+              <div class="gallery-caption">Neo4j Property Graph Model</div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="assets/dbms-aura-graph.png"
+                alt="Neo4j Aura 37-Node Graph Visualization"
+                onerror="this.parentElement.style.display='none';"
+              />
+              <div class="gallery-caption">Neo4j Aura Live Graph (37 Nodes)</div>
+            </div>
+          </div>
+
           <div class="tech-row">
             <span class="tech-pill">Oracle SQL / PL-SQL</span>
-            <span class="tech-pill">Neo4j &amp; Cypher</span>
+            <span class="tech-pill">Neo4j Aura</span>
+            <span class="tech-pill">Cypher</span>
             <span class="tech-pill">Node.js &amp; Express</span>
-            <span class="tech-pill">REST API</span>
-            <span class="tech-pill">HTML &amp; CSS</span>
+            <span class="tech-pill">Schema Migration</span>
           </div>
-          <a href="https://github.com/mdnoufal2008-gif/smart-support-dbms-neo4j" target="_blank" rel="noopener" class="project-cta">
-            GitHub Repository &rarr;
-          </a>
-        </div>
+          <span class="project-cta">Open GitHub Repository &rarr;</span>
+        </a>
 
       </div>
     </div>
@@ -1174,10 +1268,10 @@
 
         <div class="ach-card">
           <div class="ach-num">02</div>
-          <h3 class="ach-title">JEE Mains Examination</h3>
-          <div class="ach-award">&#127942; 90.62 Percentile</div>
+          <h3 class="ach-title">JEE Mains &amp; CBSE Board Examinations</h3>
+          <div class="ach-award">&#127942; 90.62 Percentile (JEE Mains) &bull; 98% (Grade 11) &bull; 91.8% (Grade 12)</div>
           <p class="ach-desc">
-            Achieved 90.62 percentile in the Joint Entrance Examination (JEE Mains) alongside 98% in Grade 11 and 91.8% in Grade 12 CBSE board examinations.
+            Achieved 90.62 percentile in JEE Mains alongside 98% in Grade 11, 91.8% in Grade 12, and 90.2% in Grade 10 CBSE examinations.
           </p>
         </div>
       </div>
